@@ -41,7 +41,7 @@ class ClapCollider {
 
   setNoteMode(isNoteMode) {
     this.noteMode = isNoteMode;
-    console.log(`🎼 Mode: ${isNoteMode ? 'SYNTHS (hand sections)' : 'DRUMS (claps/gestures)'}`);
+    console.log(`Mode: ${isNoteMode ? 'SYNTHS (hand sections)' : 'DRUMS (claps/gestures)'}`);
     console.log(`   Both drums and synths continue playing in background`);
   }
 
@@ -57,7 +57,7 @@ class ClapCollider {
           this.leftHandChord = chord;
           this.chordChange = true;
           this.leftHandActive = true;  // Mark left hand as active
-          console.log(`👋 Left Hand → Section ${section} → Chord: ${chord}`);
+          console.log(`Left Hand → Section ${section} → Chord: ${chord}`);
         }
       } else if (metadata.hand === "right") {
         // Right hand controls lead synth notes
@@ -66,7 +66,7 @@ class ClapCollider {
           this.rightHandNote = note;
           this.leadChange = true;
           this.rightHandActive = true;  // Mark right hand as active
-          console.log(`🎹 Right Hand → Section ${section} → Note: ${note}`);
+          console.log(`Right Hand → Section ${section} → Note: ${note}`);
         }
       }
     }
@@ -120,7 +120,7 @@ class ClapCollider {
     // Update ready status from global flag
     if (!this.strudelReady && window.strudelReady) {
       this.strudelReady = true;
-      console.log("🎵 ClapCollider: Strudel is ready");
+      console.log("ClapCollider: Strudel is ready");
     }
 
     if (this.started) {
@@ -228,13 +228,20 @@ class ClapCollider {
   }
 }
 
-// Initialize Strudel
-initStrudel({
-  prebake: () => samples("github:tidalcycles/dirt-samples"),
-});
+// Fetch the drum samples up front so the first hit isn't late.
+const PRELOAD_SOUNDS = ["bd", "sd", "hh"];
 
-// Give Strudel a moment to initialize, then mark as ready
-setTimeout(() => {
-  console.log("✅ Strudel initialized");
-  window.strudelReady = true;
-}, 1000);
+initStrudel({
+  prebake: async () => {
+    await samples("github:tidalcycles/dirt-samples");
+    await Promise.all(
+      PRELOAD_SOUNDS.map((name) =>
+        loadBuffer(getSound(name).data.samples[0], getAudioContext()).catch((err) =>
+          console.warn(`Could not preload "${name}"`, err)
+        )
+      )
+    );
+    console.log("Strudel initialized");
+    window.strudelReady = true;
+  },
+});

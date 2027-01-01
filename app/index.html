@@ -1,9 +1,10 @@
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="index.css" />
-    <link rel="icon" type="image/x-icon" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
     <title>Clap Collider</title>
   </head>
 
@@ -18,16 +19,16 @@
     <button id="legacy_button">Legacy</button>
 
     <div id="video-container" class="normal">
-      <img src="computer_monitor.png" id="frame-image" />
+      <img src="assets/monitor.png" id="frame-image" />
       <video id="live-stream" autoplay></video>
       <div class="corner-box top-left" id="top-left-box"></div>
-    <div class="corner-box top-right" id="top-right-box"></div>
+      <div class="corner-box top-right" id="top-right-box"></div>
     </div>
 
     <div id="loop-progress"><div id="loop-inner"></div></div>
 
-    <script src="https://unpkg.com/@strudel/web@1.0.3"></script>
-    <script src="clapcollider.js"></script>
-    <script src="script.js"></script>
+    <script src="https://unpkg.com/@strudel/web@1.0.3/dist/index.js"></script>
+    <script src="music.js"></script>
+    <script type="module" src="main.js"></script>
   </body>
 </html>
